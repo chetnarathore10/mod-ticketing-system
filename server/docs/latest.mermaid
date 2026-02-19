@@ -1,0 +1,140 @@
+erDiagram
+    users ||--o{ projects : "creates"
+    users ||--o{ issues : "reports"
+    users ||--o{ issues : "assigned to"
+    users ||--o{ comments : "writes"
+    users ||--o{ issue_activity_logs : "performs"
+    users }o--o{ roles : "has"
+    users ||--o{ project_members : "member of"
+    
+    projects ||--o{ issues : "contains"
+    projects ||--o{ project_members : "has"
+    projects ||--o{ project_issue_types : "defines"
+    projects ||--o{ project_issue_statuses : "defines"
+    projects ||--o{ project_issue_priorities : "defines"
+    
+    issues ||--o{ comments : "has"
+    issues ||--o{ issue_activity_logs : "tracks"
+    issues }o--|| project_issue_types : "categorized by"
+    issues }o--|| project_issue_statuses : "has"
+    issues }o--|| project_issue_priorities : "prioritized by"
+    
+    project_issue_types ||--o{ issues : "categorizes"
+    project_issue_statuses ||--o{ issues : "tracks"
+    project_issue_priorities ||--o{ issues : "prioritizes"
+    
+    roles }o--o{ users : "assigned to"
+    
+    users {
+        uuid id PK
+        string name
+        string email UK
+        string password_hash
+        datetime created_at
+        datetime updated_at
+    }
+    
+    roles {
+        int id PK
+        string name UK
+    }
+    
+    user_roles {
+        uuid user_id PK,FK
+        int role_id PK,FK
+    }
+    
+    projects {
+        uuid id PK
+        string name
+        string key UK
+        string description
+        string status
+        uuid created_by FK
+        datetime created_at
+        datetime updated_at
+    }
+    
+    project_members {
+        uuid project_id PK,FK
+        uuid user_id PK,FK
+        string role
+        datetime joined_at
+    }
+    
+    project_issue_types {
+        uuid id PK
+        uuid project_id FK
+        string name
+        string description
+        string icon
+        string color
+        boolean is_active
+        int display_order
+        datetime created_at
+        datetime updated_at
+    }
+    
+    project_issue_statuses {
+        uuid id PK
+        uuid project_id FK
+        string name
+        string description
+        string category
+        string color
+        boolean is_active
+        int display_order
+        datetime created_at
+        datetime updated_at
+    }
+    
+    project_issue_priorities {
+        uuid id PK
+        uuid project_id FK
+        string name
+        string description
+        int level
+        string color
+        boolean is_active
+        int display_order
+        datetime created_at
+        datetime updated_at
+    }
+    
+    issues {
+        uuid id PK
+        uuid project_id FK
+        int issue_number
+        string title
+        text description
+        uuid issue_type_id FK
+        uuid priority_id FK
+        uuid status_id FK
+        uuid assignee_id FK
+        uuid reporter_id FK
+        date start_date
+        date due_date
+        jsonb extra_data
+        datetime created_at
+        datetime updated_at
+    }
+    
+    comments {
+        uuid id PK
+        uuid issue_id FK
+        uuid user_id FK
+        text content
+        datetime created_at
+        datetime updated_at
+    }
+    
+    issue_activity_logs {
+        uuid id PK
+        uuid issue_id FK
+        uuid changed_by FK
+        string action
+        text old_value
+        text new_value
+        datetime created_at
+        datetime updated_at
+    }

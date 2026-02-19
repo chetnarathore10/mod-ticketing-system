@@ -1,0 +1,43 @@
+@import "tailwindcss";
+
+@theme {
+  /* Colors - Bharat Palette */
+  --color-primary-deep: #000080;
+  /* Deep Navy/Indigo */
+  --color-accent-saffron: #FF9933;
+  /* Saffron Orange */
+  --color-accent-green: #128807;
+  /* Ashoka Green */
+  --color-accent-blue: #0000FF;
+  /* Chakra Blue */
+
+  /* Backgrounds */
+  --color-bg-surface: #FFFFFF;
+  --color-bg-soft: #F8FAFC;
+
+  /* Font Family */
+  --font-outfit: "Outfit", ui-sans-serif, system-ui, sans-serif;
+
+  /* Custom Shadow */
+  --shadow-premium: 0 10px 40px -10px rgba(0, 0, 128, 0.1);
+
+  /* Custom Radius - Standardized */
+  --radius-lg: 0.5rem;
+  --radius-xl: 0.75rem;
+}
+
+@layer base {
+  body {
+    @apply font-outfit text-[#0F172A] bg-white antialiased;
+  }
+}
+
+@layer components {
+  .glass {
+    @apply bg-white/80 backdrop-blur-xl border border-white/10;
+  }
+
+  .premium-gradient-text {
+    @apply bg-linear-to-br from-primary-deep to-blue-600 bg-clip-text text-transparent;
+  }
+}
